@@ -10,13 +10,22 @@ Accidentally committed API keys and database passwords can expose customer data,
 
 ## Install and protect a repository
 
+On modern Linux and macOS, system Python may block global `pip install` (PEP 668). For a published install, use `pipx install secret-shield`. If you are installing from a checkout, use `pipx install .`, or install in a virtual environment:
+
 ```bash
-python -m pip install secret-shield
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+```
+
+For development, replace the last command with `python -m pip install -e .` to install in editable mode.
+
+```bash
 cd your-repository
 secret-shield install-hook
 ```
 
-For a checkout of this project, install locally with `python -m pip install -e .`. The hook requires the `secret-shield` command to be available in the environment used for Git commits.
+The hook requires the `secret-shield` command to be available in the environment used for Git commits.
 
 ## Usage
 
